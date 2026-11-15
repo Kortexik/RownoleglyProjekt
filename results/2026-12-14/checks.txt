@@ -1,0 +1,50 @@
+$ /opt/homebrew/bin/cmake -S /Users/kacperko/University/SEM2/PRiR/proj/RownoleglyProjekt -B /private/tmp/mc-opencl-mpi-build -DCMAKE_BUILD_TYPE=Release
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: /private/tmp/mc-opencl-mpi-build
+$ /opt/homebrew/bin/cmake --build /private/tmp/mc-opencl-mpi-build --parallel
+[  6%] Built target mc_core
+[ 15%] Built target mc_openmp
+[ 21%] Built target mc_sequential
+[ 27%] Built target mc_mpi_backend
+[ 33%] Built target mc_math_tests
+[ 39%] Built target mc_opencl_backend
+[ 48%] Built target mc_omp
+[ 54%] Built target mc_tests
+[ 63%] Built target mc_seq
+[ 69%] Built target mc_sequential_tests
+[ 78%] Built target mc_mpi
+[ 84%] Built target mc_mpi_tests
+[ 93%] Built target mc_opencl
+[100%] Built target mc_opencl_tests
+$ /opt/homebrew/bin/cmake --build /private/tmp/mc-opencl-mpi-build --target mc_experiments --parallel
+[ 18%] Built target mc_core
+[ 36%] Built target mc_mpi_backend
+[ 63%] Built target mc_openmp
+[ 81%] Built target mc_sequential
+[100%] Built target mc_experiments
+$ /opt/homebrew/bin/ctest --test-dir /private/tmp/mc-opencl-mpi-build --output-on-failure
+Test project /private/tmp/mc-opencl-mpi-build
+    Start 1: shared_mathematics
+1/8 Test #1: shared_mathematics ...............   Passed    0.00 sec
+    Start 2: numerical_openmp
+2/8 Test #2: numerical_openmp .................   Passed    0.02 sec
+    Start 3: sequential_comparison
+3/8 Test #3: sequential_comparison ............   Passed    0.08 sec
+    Start 4: mpi_numerics
+4/8 Test #4: mpi_numerics .....................   Passed    0.10 sec
+    Start 5: opencl_numerics
+5/8 Test #5: opencl_numerics ..................***Skipped   0.05 sec
+    Start 6: program_output
+6/8 Test #6: program_output ...................   Passed    0.08 sec
+    Start 7: sequential_output
+7/8 Test #7: sequential_output ................   Passed    0.07 sec
+    Start 8: mpi_output
+8/8 Test #8: mpi_output .......................   Passed    0.24 sec
+
+100% tests passed out of 8
+
+Total Test time (real) =   0.65 sec
+
+The following tests did not run:
+	  5 - opencl_numerics (Skipped)
